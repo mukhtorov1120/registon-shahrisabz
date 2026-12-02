@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registon — Shahrisabz o'quv markazi</title>
+<meta name="description" content="Shahrisabzdagi Registon o'quv markazida o'qing. Telefon raqamingizni qoldiring.">
+<meta name="theme-color" content="#F28C14">
+<link rel="icon" href="logo.png">
+
+<!-- ============ SOZLAMALAR ============ -->
+<script>
+  window.CONFIG = {
+    SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzBOEL8ccxwfbqWDH_iOjJvbVriyDJPM6fio0Pmcyfpa5vGMq_A4vZpT6rZKxB17HwD/exec",
+    PIXEL_ID: "",            // Meta piksel ID
+    BANNERS: {               // Hammasi 1280x720 (16:9), WEBP. Ruscha banner bo'lmasa, o'zbekchasi ko'rsatiladi
+      uz: ["banners/lokatsiya.webp", "banners/ikki-ustoz.webp", "banners/kitoblar.webp", "banners/ielts-mock.webp"],
+      ru: []
+    },
+    COURSES: [               // key = havoladagi ?kurs= qiymati
+      {key:"general",   uz:"General English",                     ru:"General English"},
+      {key:"ielts",     uz:"Ingliz tili (IELTS & CEFR kurslari)", ru:"Английский язык (IELTS и CEFR)"},
+      {key:"rus",       uz:"Rus tili",                            ru:"Русский язык"},
+      {key:"abt",       uz:"Abituriyent fanlari",                 ru:"Предметы для абитуриентов"},
+      {key:"kids",      uz:"Kids guruhlar",                       ru:"Детские группы (Kids)"}
+    ]
+  };
+</script>
+
+<script>
+  if (window.CONFIG.PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.CONFIG.PIXEL_ID); fbq('track', 'PageView');
+  }
+</script>
+
+<style>
+  :root{--orange:#E8913A;--orange-d:#D9772A;--accent:#F0A030;--ink:#1F2433;--muted:#6B7280;--field:#F3F4F6;--err:#DC2626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:12px 16px 32px}
+
+  header{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{text-decoration:none}
+  .logo img{height:46px;width:auto;display:block}
+  .logo .txt{font-weight:900;font-size:22px;color:#C2410C;letter-spacing:-.01em;line-height:1}
+  .logo .txt small{display:block;font-size:9px;font-weight:700;letter-spacing:.04em}
+  .langs{display:flex;gap:4px;background:var(--field);padding:5px;border-radius:16px}
+  .langs button{border:0;background:transparent;border-radius:12px;padding:8px 12px;cursor:pointer;display:grid;place-items:center;opacity:.55;transition:all .2s}
+  .langs button.on{background:#fff;opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .flag{width:46px;height:26px;border-radius:5px;overflow:hidden;display:block}
+
+  .banner{position:relative;margin-top:12px;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#F28C14,#B8410E);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+  .track{display:flex;height:100%;transition:transform .5s ease}
+  .slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;text-align:center;padding:20px}
+  .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .bdots:has(i:only-child){display:none}
+  .bdots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+  .bdots i{width:8px;height:8px;border-radius:4px;background:#E5E7EB;cursor:pointer;transition:background .2s,width .3s}
+  .bdots i.on{background:#F28C14;width:24px}
+
+  h1{font-size:30px;line-height:1.2;letter-spacing:-.02em;margin:30px 0 10px;font-weight:800}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{color:var(--muted);font-size:17px;line-height:1.5;margin-bottom:28px}
+
+  .f{margin-bottom:14px}
+  input,select{width:100%;font:inherit;font-size:18px;padding:20px 22px;border:1.5px solid transparent;border-radius:18px;background:var(--field);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,background .2s}
+  input::placeholder{color:#9CA3AF}
+  input:focus,select:focus{border-color:var(--orange);background:#fff}
+  .phone{display:flex;gap:12px}
+  .cc{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:var(--field);border-radius:18px;padding:0 18px;font-weight:800;font-size:18px}
+  .cc .flag{width:34px;height:20px;border-radius:4px}
+  .sel{position:relative}
+  .sel select{padding-right:52px}
+  .sel select:invalid,.sel select.ph{color:var(--ink)}
+  .sel::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:2px solid #4B5563;border-bottom:2px solid #4B5563;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .err{color:var(--err);font-size:13px;margin:6px 6px 0;display:none}
+  .invalid .err{display:block}
+  .invalid input,.invalid select{border-color:var(--err)}
+
+  .btn{display:block;width:100%;margin-top:30px;border:0;border-radius:18px;background:var(--orange);color:#fff;font:inherit;font-weight:800;font-size:20px;padding:22px;cursor:pointer;box-shadow:0 10px 24px rgba(232,145,58,.35);transition:background .2s,transform .1s}
+  .btn:hover{background:var(--orange-d)}
+  .btn:active{transform:scale(.98)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .safe{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
+
+  .thanks{display:none;text-align:center;padding:36px 8px 8px}
+  .thanks .ok{width:72px;height:72px;border-radius:50%;background:#E8F7EE;color:#16A34A;display:grid;place-items:center;font-size:36px;margin:0 auto 16px}
+  .thanks h2{font-size:24px;margin-bottom:8px}
+  .thanks p{color:var(--muted);font-size:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="logo" href="./">
+      <img src="logo.png" alt="Registon O'quv Markazi" onerror="this.outerHTML='<div class=txt>REGISTON<small>O‘QUV MARKAZI</small></div>'">
+    </a>
+    <div class="langs">
+      <button data-l="uz" aria-label="O'zbekcha">
+        <svg class="flag" viewBox="0 0 30 15"><rect width="30" height="5" fill="#1EB5E9"/><rect y="5" width="30" height="5" fill="#fff"/><rect y="10" width="30" height="5" fill="#1EB53A"/><rect y="4.7" width="30" height=".6" fill="#CE1126"/><rect y="9.7" width="30" height=".6" fill="#CE1126"/><circle cx="4.2" cy="2.5" r="1.6" fill="#fff"/><circle cx="4.8" cy="2.5" r="1.4" fill="#1EB5E9"/></svg>
+      </button>
+      <button data-l="ru" aria-label="Русский">
+        <svg class="flag" viewBox="0 0 30 15"><rect width="30" height="5" fill="#fff"/><rect y="5" width="30" height="5" fill="#2E5BD8"/><rect y="10" width="30" height="5" fill="#D52B1E"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="banner">
+    <div class="track" id="track"></div>
+  </div>
+  <div class="bdots" id="bdots"></div>
+
+  <form id="form" novalidate>
+    <h1 data-t="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+
+    <div class="f" data-f="name">
+      <input id="name" name="name" autocomplete="name" data-ph="name">
+      <div class="err" data-t="eName"></div>
+    </div>
+
+    <div class="f" data-f="phone">
+      <div class="phone">
+        <div class="cc"><svg class="flag" viewBox="0 0 30 15"><rect width="30" height="5" fill="#1EB5E9"/><rect y="5" width="30" height="5" fill="#fff"/><rect y="10" width="30" height="5" fill="#1EB53A"/><rect y="4.7" width="30" height=".6" fill="#CE1126"/><rect y="9.7" width="30" height=".6" fill="#CE1126"/><circle cx="4.2" cy="2.5" r="1.6" fill="#fff"/><circle cx="4.8" cy="2.5" r="1.4" fill="#1EB5E9"/></svg>+998</div>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67">
+      </div>
+      <div class="err" data-t="ePhone"></div>
+    </div>
+
+    <div class="f sel" data-f="course">
+      <select id="course" name="course"></select>
+      <div class="err" data-t="eCourse"></div>
+    </div>
+
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+    <button class="btn" type="submit" id="btn" data-t="send"></button>
+    <p class="safe" data-t="safe"></p>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="ok">✓</div>
+    <h2 data-t="tTitle"></h2>
+    <p data-t="tText"></p>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const C = window.CONFIG;
+  const T = {
+    uz:{h1:"Shahrisabzda <em>natijaga olib boradigan</em> o‘quv markazida o‘qing",
+        sub:"Telefon raqamingizni qoldiring va muvaffaqiyatingiz uchun birinchi qadamni tashlang",
+        name:"Ismingiz", course:"Kursni tanlang", send:"Yuborish", sending:"Yuborilmoqda…",
+        safe:"Ma’lumotlaringiz maxfiy saqlanadi",
+        eName:"Ismingizni yozing", ePhone:"Raqamni to‘liq yozing (9 ta raqam)", eCourse:"Kursni tanlang",
+        tTitle:"Rahmat! Arizangiz qabul qilindi", tText:"Menejerimiz tez orada siz bilan bog‘lanadi.",
+        net:"Internet bilan muammo. Qayta urinib ko‘ring."},
+    ru:{h1:"Учитесь в учебном центре Шахрисабза, <em>который ведёт к результату</em>",
+        sub:"Оставьте номер телефона и сделайте первый шаг к своему успеху",
+        name:"Ваше имя", course:"Выберите курс", send:"Отправить", sending:"Отправка…",
+        safe:"Ваши данные надёжно защищены",
+        eName:"Введите имя", ePhone:"Введите номер полностью (9 цифр)", eCourse:"Выберите курс",
+        tTitle:"Спасибо! Заявка принята", tText:"Наш менеджер скоро свяжется с вами.",
+        net:"Проблема с интернетом. Попробуйте ещё раз."}
+  };
+
+  const q = new URLSearchParams(location.search);
+  const source = q.get("src") || [q.get("utm_source"), q.get("utm_campaign"), q.get("utm_content")].filter(Boolean).join(" / ") || "to'g'ridan-to'g'ri";
+  let lang = q.get("lang") === "ru" ? "ru" : "uz";
+  try { lang = q.get("lang") || localStorage.getItem("lang") || lang; } catch(_){}
+  if (!T[lang]) lang = "uz";
+
+  const sel = document.getElementById("course");
+  const track = document.getElementById("track"), dots = document.getElementById("bdots");
+  let idx = 0, timer;
+
+  function applyLang(l){
+    lang = l; document.documentElement.lang = l;
+    try { localStorage.setItem("lang", l); } catch(_){}
+    document.querySelectorAll(".langs button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+    document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[l][e.dataset.t]);
+    document.getElementById("name").placeholder = T[l].name;
+    const keep = sel.value || q.get("kurs") || "";
+    sel.innerHTML = `<option value="" disabled>${T[l].course}</option>` +
+      C.COURSES.map(c => `<option value="${c.key}">${c[l]}</option>`).join("");
+    sel.value = C.COURSES.some(c => c.key === keep) ? keep : "";
+    buildBanners();
+  }
+
+  function buildBanners(){
+    const list = (C.BANNERS[lang] && C.BANNERS[lang].length) ? C.BANNERS[lang] : C.BANNERS.uz;
+    track.innerHTML = list.map((src,i) => `<div class="slide">Registon<img src="${src}" alt="" onerror="this.remove()"></div>`).join("");
+    dots.innerHTML = list.map((_,i) => `<i data-i="${i}"></i>`).join("");
+    dots.querySelectorAll("i").forEach(d => d.onclick = () => { go(+d.dataset.i); restart(); });
+    idx = 0; go(0); restart();
+  }
+  function go(i){
+    const n = track.children.length; if (!n) return;
+    idx = (i + n) % n;
+    track.style.transform = `translateX(-${idx*100}%)`;
+    [...dots.children].forEach((d,j) => d.classList.toggle("on", j === idx));
+  }
+  function restart(){ clearInterval(timer); timer = setInterval(() => go(idx+1), 4000); }
+
+  // Barmoq bilan surish
+  let sx = null;
+  track.addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
+  track.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); restart(); }
+    sx = null;
+  });
+
+  document.querySelectorAll(".langs button").forEach(b => b.onclick = () => applyLang(b.dataset.l));
+
+  // Telefon formati
+  const ph = document.getElementById("phone");
+  ph.addEventListener("input", () => {
+    let d = ph.value.replace(/\D/g,""); if (d.startsWith("998")) d = d.slice(3); d = d.slice(0,9);
+    ph.value = [d.slice(0,2), d.slice(2,5), d.slice(5,7), d.slice(7,9)].filter(Boolean).join(" ");
+    clr("phone");
+  });
+  document.getElementById("name").addEventListener("input", () => clr("name"));
+  sel.addEventListener("change", () => clr("course"));
+  function err(k){ document.querySelector(`[data-f="${k}"]`).classList.add("invalid"); }
+  function clr(k){ document.querySelector(`[data-f="${k}"]`).classList.remove("invalid"); }
+
+  const form = document.getElementById("form"), btn = document.getElementById("btn");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (form.website.value) return;
+    const name = form.name.value.trim(), digits = ph.value.replace(/\D/g,""), course = sel.value;
+    let ok = true;
+    if (name.length < 2) { err("name"); ok = false; }
+    if (digits.length !== 9) { err("phone"); ok = false; }
+    if (!course) { err("course"); ok = false; }
+    if (!ok) return;
+
+    const key = "lead_" + digits;
+    try { if (localStorage.getItem(key)) return done(); } catch(_){}
+
+    btn.disabled = true; btn.textContent = T[lang].sending;
+    const data = {
+      sana: new Date().toLocaleString("uz-UZ", {timeZone:"Asia/Samarkand"}),
+      ism: name, telefon: "+998" + digits,
+      yonalish: (C.COURSES.find(c => c.key === course)||{}).uz || course,
+      kim_uchun: "", vaqt: "", til: lang, manba: source, sahifa: location.href
+    };
+    try {
+      if (C.SCRIPT_URL) await fetch(C.SCRIPT_URL, {method:"POST", mode:"no-cors", body:new URLSearchParams(data)});
+      else console.warn("SCRIPT_URL bo'sh", data);
+      try { localStorage.setItem(key, "1"); } catch(_){}
+      if (window.fbq) fbq("track", "Lead", {content_name: data.yonalish});
+      done();
+    } catch(_) {
+      btn.disabled = false; btn.textContent = T[lang].send; alert(T[lang].net);
+    }
+  });
+  function done(){ form.style.display = "none"; document.getElementById("thanks").style.display = "block"; }
+
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>
