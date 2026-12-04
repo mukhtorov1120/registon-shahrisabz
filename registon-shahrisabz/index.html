@@ -174,6 +174,13 @@
 
   const q = new URLSearchParams(location.search);
   const source = q.get("src") || [q.get("utm_source"), q.get("utm_campaign"), q.get("utm_content")].filter(Boolean).join(" / ") || "to'g'ridan-to'g'ri";
+  // Kids reklamasidan kelganlar uchun alohida sarlavha
+  if (q.get("kurs") === "kids") {
+    T.uz.h1  = "Farzandingiz uchun <em>matematika va ingliz tili</em> — birinchi dars bepul!";
+    T.uz.sub = "Raqamingizni qoldiring, bepul sinov darsiga yozib qo‘yamiz";
+    T.ru.h1  = "Математика и английский <em>для вашего ребёнка</em> — первый урок бесплатно!";
+    T.ru.sub = "Оставьте номер, и мы запишем вас на бесплатный пробный урок";
+  }
   let lang = q.get("lang") === "ru" ? "ru" : "uz";
   try { lang = q.get("lang") || localStorage.getItem("lang") || lang; } catch(_){}
   if (!T[lang]) lang = "uz";
